@@ -1,0 +1,16 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql2
+    restart: always
+    ports:
+      - "3307:3306"
+    environment:
+      MYSQL_ROOT_PASSWORD: root
+      MYSQL_DATABASE: clientdb
+      MYSQL_USER: ak
+      MYSQL_PASSWORD: q123
+    volumes:
+      - ./mysql-init:/docker-entrypoint-initdb.d
